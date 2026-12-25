@@ -1,0 +1,8 @@
+.pbi/
+*.pbix
+*.pbit
+*.xlsx
+__pycache__/
+.venv/
+AGENTS.md
+*.local.json

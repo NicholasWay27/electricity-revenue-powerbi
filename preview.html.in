@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid / Commercial electricity</title>
+<style>
+main #graph{display:block}
+main #graph details{margin:8px 0}
+main #graph summary{font-size:13px}
+main #detail th{position:sticky;top:0;background:white}
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;font:15px/1.45 'Segoe UI',system-ui,sans-serif;color:#16324a;font-variant-numeric:tabular-nums}main,header>div{max-width:1260px;margin:auto;padding:24px 32px}header{background:#102e47;color:white;border-top:5px solid #52d2b9}header>div,.flex{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:clamp(24px,3vw,35px);line-height:1.16;letter-spacing:-.035em;margin:7px 0 1px}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}.tag,small{font-weight:700;font-size:11px;letter-spacing:.115em;text-transform:uppercase}.tag{color:#84e5d2}.period{color:white;border:1px solid #658296;border-radius:6px;padding:9px 14px}select,button{font:inherit;font-weight:600;border:1px solid #c2d0da;border-radius:5px;padding:8px 14px;background:white;color:#173d59;cursor:pointer}select{display:block;min-width:120px;margin-top:4px}label{font-size:13px;font-weight:600;color:#52667b}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.controls button{font-size:13px}.focus{background:#0a6d65;color:white;border-color:#0a6d65}button:hover{box-shadow:0 0 0 2px #4dbfa8}section,.card{background:white;border:1px solid #d9e1e6;border-radius:10px;padding:18px 20px;min-width:0}.cards,.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.charts{grid-template-columns:1.65fr 1fr}.card{border-top:4px solid #1b3a52}.card:nth-child(3){border-color:#087d72}.card:nth-child(4){border-color:#3966b0}small,.muted{color:#51697e}.num{font-weight:650;font-size:clamp(22px,2.65vw,34px);letter-spacing:-.035em;margin:5px 0}.muted{font-size:13px}.teal{color:#08776c}.blue{color:#355fa7}.take{border-left:4px solid #087d72;background:#dff2ed;padding:13px 17px;font-size:15px;color:#15483f;border-radius:0 5px 5px 0}.charts section{display:flex;flex-direction:column}.legend{display:flex;gap:15px;font-size:13px;margin:8px 0}.dot:before{content:"";display:inline-block;background:currentColor;width:10px;height:10px;border-radius:2px;margin-right:6px}svg{display:block;width:100%;height:auto}#graph{flex:1;display:flex;align-items:center;overflow-x:auto}#graph svg{min-width:485px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}td,th{border-bottom:1px solid #e2e9ef;padding:10px 9px}th{font-size:12px;color:#53677c}td:first-child,th:first-child{text-align:left}.link{border:0;padding:0;background:none;color:#0a6d65;text-decoration:underline;text-underline-offset:3px}tr:hover{background:#eef7f7}.scroll{overflow:auto}details,footer{font-size:14px;color:#456076;margin:18px 0}summary{font-weight:650;cursor:pointer}a{color:#075c59}.badge{font-size:12px;font-weight:600;padding:5px 9px;background:#e5f4ed;color:#165f52;border-radius:5px}#tops td{padding:9px 3px}#tops{margin-top:10px}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b25a21}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}header>div,main{padding:18px}.period{font-size:13px}.controls{gap:8px}}@media(max-width:520px){.cards,.charts{gap:8px;margin:12px 0}section,.card{padding:12px}main{padding:12px}.num{font-size:21px}small{letter-spacing:.035em;font-size:10px}select{min-width:88px;padding:8px}button{padding:8px}.muted{font-size:12px}td,th{font-size:12px}}
+</style></head>
+<body><header><div><div><div class="tag">GRID &nbsp; / &nbsp; UNITED STATES &nbsp; · &nbsp; COMMERCIAL SECTOR</div><h1>Electricity revenue drivers</h1></div><span class="period">2025 &nbsp; vs &nbsp; 2024</span></div></header>
+<main><div class="flex"><div class="controls"><label>Region<select id="region"><option value="">All regions</option></select></label><label>State<select id="state"></select></label><label>Period<select id="quarter"><option value="">Full year</option><option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option></select></label><button id="pa" class="focus">Pennsylvania</button><button id="reset">Reset</button></div><div class="badge" id="audit"></div></div>
+<div class="cards" id="cards"></div><div id="take" class="take" aria-live="polite"></div>
+<div class="charts"><section><h2>What changed each month?</h2><div class="muted">Contribution to revenue change · $ millions</div><div class="legend"><span class="dot teal">Average price</span><span class="dot blue">Sales volume</span></div><div id="graph"></div></section>
+<section><h2 id="rankhead">Largest increases</h2><div class="muted" id="ranknote">Select a state to focus the report.</div><div id="tops" class="scroll"></div></section></div>
+<section><div class="flex"><div><h2>Compare markets</h2><div class="muted">Revenue and effects in $ millions · Average prices in $/MWh</div></div><label>Order by<select id="sort"><option value="d">Largest change</option><option value="low">Smallest change</option><option value="p">Price effect</option><option value="v">Volume effect</option><option value="g">Growth rate</option></select></label></div><div class="scroll" id="detail" style="max-height:420px"></div></section>
+<details><summary>How the calculation works</summary><p>Each state and month has two observed revenues and two sales volumes. Dividing revenue by sales gives average realized price per MWh. The price effect multiplies the change in price by average volume across both years. The volume effect multiplies the change in volume by average price. We add those contributions across the selected rows before rounding.</p><p>The two effects reconcile exactly before rounding. For the entire selection, price is total dollars divided by total MWh. A change in that ratio can reflect customer mix and billing structure. These figures describe nominal revenue, without attributing causality, profits or rate changes to a particular policy.</p></details>
+<footer><a href="https://www.eia.gov/electricity/data/eia861m/">U.S. Energy Information Administration · EIA-861M</a> &nbsp; / &nbsp; Final state totals, commercial sales only, 50 states and D.C. · Offline companion to the Power BI report.</footer></main>
+<script>
+const raw=__DATA__;
+const $=id=>document.getElementById(id), months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const rows=raw.map(([s,r,m,a,b,c,d])=>({s,r,m,a,b,c,d,p:(c/d-a/b)*(b+d)/2,v:(d-b)*(c/d+a/b)/2}));
+const sum=rs=>{let t={};for(const k of ['a','b','c','d','p','v'])t[k]=rs.reduce((a,r)=>a+r[k],0);return {a:t.a,c:t.c,d:t.c-t.a,p:t.p,v:t.v,g:t.c/t.a-1,rate:t.c/t.d,old:t.a/t.b,vol:t.d/t.b-1}};
+const fmt=(n,k=1)=>Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}),sign=n=>n<0?'−':n>0?'+':'',money=n=>sign(n)+'$'+fmt(n/1e6)+'M',pct=n=>sign(n)+fmt(n*100,2)+'%',unique=(rs,k)=>[...new Set(rs.map(x=>x[k]))].sort();
+function states(){
+ const r=$('region').value;
+ $('state').innerHTML='<option value="">All states</option>'+unique(rows.filter(x=>!r||x.r===r),'s').map(s=>'<option>'+s+'</option>').join('');
+ $('state').value='';
+}
+function chart(points){
+ const W=700,H=257,L=65,R=12,top=18,bottom=222,dist=(W-L-R)/points.length;
+ const v=points.flatMap(o=>[o.p/1e6,o.v/1e6]),hi=Math.max(...v,0),lo=Math.min(...v,0),span=hi-lo||1;
+ const y=n=>top+(hi-n)/span*(bottom-top),base=y(0),width=Math.min(36,dist*.32);
+ let svg='<svg viewBox="0 0 700 257" role="img" aria-label="Monthly change in millions by price and sales volume. See the table following the graph for exact amounts.">';
+ const tick=span<1?2:span<20?1:0;
+ for(let i=0;i<=4;i++){let a=lo+i*span/4;svg+='<path d="M'+L+' '+y(a)+'H688" stroke="#dce5ed"/><text x="54" y="'+(y(a)+4)+'" font-size="12" fill="#4c6478" text-anchor="end">'+(a<0?'−':'')+fmt(a,tick)+'</text>'}
+ svg+='<path d="M'+L+' '+base+'H688" stroke="#536b80"/>';
+ points.forEach((p,i)=>{let center=L+(i+.5)*dist;for(const [k,dx,c,label] of [['p',-width-1,'#087D72','Price'],['v',1,'#3966B0','Volume']]){
+ let level=y(p[k]/1e6);svg+='<rect x="'+(center+dx)+'" y="'+Math.min(level,base)+'" width="'+width+'" height="'+Math.abs(level-base)+'" rx="2" fill="'+c+'"><title>'+p.m+' · '+label+' '+money(p[k])+'</title></rect>'}
+ svg+='<text x="'+center+'" y="244" text-anchor="middle" fill="#3d5971" font-size="13">'+p.m+'</text>'});return svg+'</svg>';
+}
+function table(labels,body){return '<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function render(){
+ const s=$('state').value,r=$('region').value,q=+$('quarter').value,k=$('sort').value;
+ const rs=rows.filter(x=>(!s||s===x.s)&&(!r||r===x.r)&&(!q||Math.ceil(x.m/3)===q));
+ const v=sum(rs),res=Math.abs(v.p+v.v-v.d),label=s||r||'United States';
+ $('audit').textContent=(res<.01?'Balanced to the cent':'Check totals')+' · '+rs.length+' state-months';
+ $('cards').innerHTML=[['2025 revenue','$'+fmt(v.c/1e6)+'M','2024 • $'+fmt(v.a/1e6)+'M',''],['Revenue change',money(v.d),pct(v.g)+' year over year',''],['Price effect',money(v.p),'$'+fmt(v.rate,2)+' / MWh','teal'],['Volume effect',money(v.v),pct(v.vol)+' sales volume','blue']].map(([l,a,b,c])=>'<div class="card"><small>'+l+'</small><div class="num '+c+'">'+a+'</div><div class="muted">'+b+'</div></div>').join('');
+ const driver=Math.abs(v.p)>Math.abs(v.v)?'Average price':'Sales volume';
+ $('take').textContent=label+'  /  '+(q?'Q'+q:'Full year')+'    ·    '+driver+' had the larger dollar effect. '+(v.v*v.p<0?'Price and volume moved in opposite directions.':'Both components moved in the same direction.');
+ const series=months.map((m,i)=>{let part=rs.filter(x=>x.m===i+1);return part.length?{m,...sum(part)}:null}).filter(Boolean);
+ $('graph').innerHTML=chart(series)+'<details><summary>Monthly values in $ millions</summary>'+table(['Month','Change','Price','Volume'],series.map(t=>[t.m,...['d','p','v'].map(k=>sign(t[k])+fmt(t[k]/1e6,2))]))+'</details>';
+ const byState=unique(rs,'s').map(a=>({s:a,...sum(rs.filter(x=>x.s===a))}));
+ const button=a=>'<button class="link" data-state="'+a+'">'+a+'</button>';
+ $('rankhead').textContent=s?'Monthly detail':'Largest revenue changes';
+ $('ranknote').textContent=s?'$ millions · '+s:'Ranked by dollar gain · select a state';
+ const short=s?series.slice().sort((a,b)=>b.d-a.d):byState.slice().sort((a,b)=>b.d-a.d).slice(0,6);
+ $('tops').innerHTML=table([s?'Month':'State','Change','Price','Volume'],short.map(t=>[s?t.m:button(t.s),...['d','p','v'].map(x=>money(t[x]))]));
+ const cell=n=>sign(n)+fmt(n/1e6,2);
+ $('detail').innerHTML=table(['State','2024','2025','Change','Growth','Price effect','Volume effect','2024 price','2025 price'],byState.sort((a,b)=>k==='low'?a.d-b.d:b[k]-a[k]).map(t=>[button(t.s),fmt(t.a/1e6,2),fmt(t.c/1e6,2),cell(t.d),pct(t.g),cell(t.p),cell(t.v),fmt(t.old,2),fmt(t.rate,2)]));
+}
+$('region').innerHTML+=unique(rows,'r').map(a=>'<option>'+a+'</option>').join('');
+$('region').onchange=()=>{states();render()};for(let k of ['state','quarter','sort'])$(k).onchange=render;
+$('pa').onclick=()=>{$('region').value='';states();$('state').value='PA';render()};
+$('reset').onclick=()=>{$('region').value='';$('quarter').value='';$('sort').value='d';states();render()};
+document.addEventListener('click',e=>{if(e.target.dataset.state){$('state').value=e.target.dataset.state;render()}});
+states();render();
+</script></body></html>
