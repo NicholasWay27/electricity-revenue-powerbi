@@ -52,4 +52,4 @@ The optional `node check_preview.cjs` runs the companion script with simulated c
 
 ## My role
 
-I reviewed the method for this portfolio project and agree with splitting the interaction equally between price and volume. I used AI to select the data, design the analysis and build, test and document the dashboard.
+I started this Power BI project to add an interactive business dashboard to my statistics portfolio. I guided the work through prompts and feedback, using AI to select the data, design the analysis and build, test and document the report.
