@@ -50,6 +50,6 @@ To repeat the source audit, download both linked workbooks into a separate folde
 
 The optional `node check_preview.cjs` runs the companion script with simulated controls for 280 geographic and period selections. To check the native report, refresh in Desktop, open the second page and compare the full-year $15,903.3M change with $3,487.9M for Q1. Clear the selection to restore the annual results.
 
-## Project credit
+## My role
 
-NicholasWay27 requested a dedicated business intelligence project for an analytics portfolio. OpenAI Codex selected the public dataset, developed the decomposition and dashboard, wrote the code and documentation, and ran the checks. This is a new portfolio project separate from coursework and team research.
+I reviewed the method for this portfolio project and agree with splitting the interaction equally between price and volume. I used AI to select the data, design the analysis and build, test and document the dashboard.
