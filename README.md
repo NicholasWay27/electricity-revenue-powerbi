@@ -2,6 +2,8 @@
 
 U.S. commercial electricity revenue rose **$15.90 billion (8.59%)** in 2025. Higher average revenue per megawatt-hour accounted for **66.5%** of that gain. In Texas, sales volume accounted for **97.8%** of the increase. A forecast built around national price trends would miss the main question in Texas. Can that additional demand persist?
 
+![Power BI breakdown of the 2025 revenue increase by month and region. Volume contributed more than price only in January.](previews/revenue-drivers.png)
+
 | Market | Revenue change | Price effect | Volume effect |
 |:--|--:|--:|--:|
 | United States | $15,903.3M | $10,570.4M | $5,332.9M |
@@ -17,6 +19,8 @@ Dollar amounts are nominal. Components are rounded separately. The three states 
 - **Browser** — Open the downloaded [dashboard.html](dashboard.html) locally. Select Pennsylvania or click a state in the ranking, then switch quarters to see how its mix changes. This standalone companion uses the same observations and runs offline.
 
 On **Revenue drivers**, compare the monthly bars. January is the one month in which volume contributes more than price nationally. On **State comparison**, sort by change and compare New York with Texas. Both markets grew, but a pricing analyst would start with realized rates and customer mix in New York, while a demand planner would start with MWh in Texas. Filters are separate on each Power BI page.
+
+![Power BI state comparison sorted by revenue change. New York leads with $1.80 billion in growth, mostly from price. Texas grew by $915 million, mostly from volume.](previews/state-comparison.png)
 
 ## Why calculate the effects by state and month?
 
